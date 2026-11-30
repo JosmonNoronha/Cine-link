@@ -20,8 +20,7 @@ export const DISCOVER_FEATURES = [
     icon: "rocket",
     color: "#ab47bc",
     ready: true,
-    route: "Feed",
-    params: { feed: "upcoming" },
+    route: "Upcoming",
   },
   {
     id: "top-all-time",
