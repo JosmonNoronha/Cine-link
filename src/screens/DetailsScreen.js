@@ -68,6 +68,8 @@ import useCollection from "../hooks/useCollection";
 import useFreeShowLink from "../hooks/useFreeShowLink";
 import TimelineSection from "../components/details/TimelineSection";
 import { buildTmdbImageUrl } from "../utils/imageHelper";
+import useSimilarTitles from "../hooks/useSimilarTitles";
+import SimilarSection from "../components/details/SimilarSection";
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 const YOUTUBE_API_KEY =
@@ -713,6 +715,7 @@ const DetailsScreen = ({ route, navigation }) => {
   const reviewsState = useReviews(tmdbInfo);
   const collectionState = useCollection(movie, tmdbInfo);
   const freeShow = useFreeShowLink(tmdbInfo);
+  const similar = useSimilarTitles(tmdbInfo);
 
   // ── Toast helpers ──────────────────────────────────────────────────────────
 
@@ -1367,6 +1370,13 @@ const DetailsScreen = ({ route, navigation }) => {
     [navigation],
   );
 
+  const openSimilar = useCallback(
+    (item) => {
+      if (item?.imdbID) navigation.push("Details", { imdbID: item.imdbID });
+    },
+    [navigation],
+  );
+
   const openFreeShow = useCallback(() => {
     if (!freeShow) return;
     const poster =
@@ -1668,6 +1678,16 @@ const DetailsScreen = ({ route, navigation }) => {
           hasMore={reviewsState.hasMore}
           onLoadMore={reviewsState.loadMore}
           onRetry={reviewsState.retry}
+          colors={colors}
+          theme={theme}
+        />
+
+        <SimilarSection
+          status={similar.status}
+          items={similar.items}
+          type={similar.type}
+          onOpen={openSimilar}
+          onRetry={similar.retry}
           colors={colors}
           theme={theme}
         />
