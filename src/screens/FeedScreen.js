@@ -27,13 +27,14 @@ import { FEED_META } from "../components/discover/features";
 import { regionName } from "../utils/region";
 import { getWatchedTitles } from "../utils/storage";
 
-const COLUMNS = 3;
+const DEFAULT_COLUMNS = 3;
 const GAP = 12;
 const PAD = 16;
 
 export default function FeedScreen({ navigation, route }) {
   const feed = route?.params?.feed;
   const meta = FEED_META[feed];
+  const columns = feed === "top-all-time" ? 2 : DEFAULT_COLUMNS;
   const { colors } = useTheme();
   const { theme } = useCustomTheme();
   const isDark = theme === "dark";
@@ -72,7 +73,7 @@ export default function FeedScreen({ navigation, route }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hideWatched, list.status, list.page, list.items.length]);
 
-  const cardWidth = Math.floor((width - PAD * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
+  const cardWidth = Math.floor((width - PAD * 2 - GAP * (columns - 1)) / columns);
   const openDetails = useCallback(
     (item) => item?.imdbID && navigation.navigate("Details", { imdbID: item.imdbID }),
     [navigation],
@@ -90,7 +91,7 @@ export default function FeedScreen({ navigation, route }) {
   const skeleton = useMemo(
     () => (
       <View style={styles.skeletonGrid}>
-        {Array.from({ length: 9 }, (_, i) => (
+        {Array.from({ length: columns * 3 }, (_, i) => (
           <View key={i} style={{ width: cardWidth }}>
             <View style={{ width: cardWidth, height: cardWidth * 1.5, borderRadius: 12, backgroundColor: chipBg }} />
             <View style={{ width: cardWidth * 0.8, height: 10, borderRadius: 5, marginTop: 9, backgroundColor: chipBg }} />
@@ -98,7 +99,7 @@ export default function FeedScreen({ navigation, route }) {
         ))}
       </View>
     ),
-    [cardWidth, chipBg],
+    [cardWidth, chipBg, columns],
   );
 
   if (!meta) {
@@ -173,15 +174,16 @@ export default function FeedScreen({ navigation, route }) {
         skeleton
       ) : (
         <FlatList
+          key={columns}
           data={shown}
           keyExtractor={(i) => i.imdbID}
           renderItem={renderItem}
-          numColumns={COLUMNS}
+          numColumns={columns}
           columnWrapperStyle={{ gap: GAP }}
           contentContainerStyle={{ padding: PAD, paddingBottom: tabBarHeight + 16, gap: 18, flexGrow: 1 }}
           onEndReached={list.loadMore}
           onEndReachedThreshold={0.6}
-          initialNumToRender={9}
+          initialNumToRender={columns * 3}
           windowSize={7}
           refreshControl={<RefreshControl refreshing={list.refreshing} onRefresh={list.reload} tintColor={colors.primary} />}
           ListFooterComponent={list.loadingMore ? <ActivityIndicator style={{ paddingVertical: 12 }} color={colors.primary} /> : null}

@@ -68,7 +68,7 @@ const WatchlistsScreen = ({ navigation }) => {
 
   const [activeTab, setActiveTab] = useState("watchlists");
   const [filter, setFilter] = useState("all");
-  const [libraryViewType, setLibraryViewType] = useState("list");
+  const [libraryViewType, setLibraryViewType] = useState("grid");
   const [modalVisible, setModalVisible] = useState(false);
   const [creating, setCreating] = useState(false);
   const [alertConfig, setAlertConfig] = useState({ visible: false });

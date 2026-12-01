@@ -70,6 +70,8 @@ import TimelineSection from "../components/details/TimelineSection";
 import { buildTmdbImageUrl } from "../utils/imageHelper";
 import useSimilarTitles from "../hooks/useSimilarTitles";
 import SimilarSection from "../components/details/SimilarSection";
+import useAuthorsChoice from "../hooks/useAuthorsChoice";
+import AuthorsChoiceBadge from "../components/details/AuthorsChoiceBadge";
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 const YOUTUBE_API_KEY =
@@ -716,6 +718,7 @@ const DetailsScreen = ({ route, navigation }) => {
   const collectionState = useCollection(movie, tmdbInfo);
   const freeShow = useFreeShowLink(tmdbInfo);
   const similar = useSimilarTitles(tmdbInfo);
+  const authorsChoice = useAuthorsChoice(tmdbInfo);
 
   // ── Toast helpers ──────────────────────────────────────────────────────────
 
@@ -1491,6 +1494,12 @@ const DetailsScreen = ({ route, navigation }) => {
               />
             )}
           </View>
+          <AuthorsChoiceBadge
+            picked={authorsChoice.picked}
+            note={authorsChoice.note}
+            colors={colors}
+            theme={theme}
+          />
           <GenreTags genres={movie.Genre} colors={colors} theme={theme} />
         </View>
 

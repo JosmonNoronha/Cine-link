@@ -67,8 +67,8 @@ const FavoritesScreen = ({
     "Unable to load favorites. Please check your internet connection.",
   );
   const [contextMenuItem, setContextMenuItem] = useState(null);
-  const [viewTypeState, setViewTypeState] = useState("list");
-  const viewType = embedded ? (viewTypeProp ?? "list") : viewTypeState;
+  const [viewTypeState, setViewTypeState] = useState("grid");
+  const viewType = embedded ? (viewTypeProp ?? "grid") : viewTypeState;
   const setViewType = embedded
     ? onChangeViewType || (() => {})
     : setViewTypeState;
