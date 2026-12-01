@@ -57,8 +57,7 @@ export const DISCOVER_FEATURES = [
     icon: "sparkles",
     color: "#26a69a",
     ready: true,
-    route: "Feed",
-    params: { feed: "authors-choice" },
+    route: "AuthorsChoice",
   },
 ];
 

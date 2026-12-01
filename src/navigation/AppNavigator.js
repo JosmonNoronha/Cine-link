@@ -84,6 +84,7 @@ const getWatchedScreen = () => require("../screens/WatchedScreen").default;
 const getFeedScreen = () => require("../screens/FeedScreen").default;
 const getCalendarScreen = () => require("../screens/CalendarScreen").default;
 const getUpcomingScreen = () => require("../screens/UpcomingScreen").default;
+const getAuthorsChoiceScreen = () => require("../screens/AuthorsChoiceScreen").default;
 
 // ─── Shared stack screen options ───────────────────────────────────────────────
 const stackOpts = {
@@ -101,6 +102,7 @@ const HomeStack = () => (
     <Stack.Screen name="Feed" getComponent={getFeedScreen} options={detailOpts} />
     <Stack.Screen name="Calendar" getComponent={getCalendarScreen} options={detailOpts} />
     <Stack.Screen name="Upcoming" getComponent={getUpcomingScreen} options={detailOpts} />
+    <Stack.Screen name="AuthorsChoice" getComponent={getAuthorsChoiceScreen} options={detailOpts} />
     <Stack.Screen
       name="Details"
       component={DetailsScreen}

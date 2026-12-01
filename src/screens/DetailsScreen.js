@@ -1496,7 +1496,6 @@ const DetailsScreen = ({ route, navigation }) => {
           </View>
           <AuthorsChoiceBadge
             picked={authorsChoice.picked}
-            note={authorsChoice.note}
             colors={colors}
             theme={theme}
           />
